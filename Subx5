@@ -1,0 +1,63 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]
+pipeline {
+    agent any
+
+    environment {
+        REGISTRY = "localhost:5000"
+        IMAGE_NAME = "abh-app"
+    }
+
+    stages {
+        stage('1. Checkout Code') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('2. Application Build & Test') {
+            steps {
+               bat 'C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe'
+            }
+        }
+
+        stage('3. Build & Tag Docker Image') {
+            steps {
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+            }
+        }
+
+        stage('4. Push Image to Registry') {
+            steps {
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                  }
+        }
+    }
+
+    post {
+        success {
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+        }
+    }
+}
+Start Docker desktop
+
+2)      Create 3 files in GitHub repository (Dockerfile,Jenkinsfile,app.py)
+
+3)      Open command prompt and run the command
+( docker run -d -p 5000:5000 --restart=always --name local-registry registry:2)
+Image will be created in Dockerdesktop
+
+
+4)      Open Jenkins -> create a pipeline project -> configure -> pipeline->script with scm -> git -> repository url -> master/main -> apply and save
+
+
+5)      Build the project
+6)  http:localhost:5000/v2/abh-tags/list
+
+7)      Check in docker desktop number of builds and images will be created if you deleted one of the image
+you can pull that deleted image by giving below command in cmd prompt
+
+8)      docker pull localhost:5000/abh-app:3     [3 is the number of builds]
