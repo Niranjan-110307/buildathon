@@ -1,0 +1,32 @@
+docker pull anilkumarbh/abh-json:1.0
+docker rm -f devops-api
+docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0
+docker ps
+POST http://localhost:4000/posts
+{
+"title": "DevOps Lab Exam",
+"body": "Testing POST via Docker",
+"userId": 1
+}
+pm.test("Status 201", () => pm.response.to.have.status(201));
+pm.test("Check Title", () =>
+pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+GET http://localhost:4000/posts
+pm.test("Status 200", () => pm.response.to.have.status(200));
+GET http://localhost:4000/posts/2
+pm.test("Status 200", () => pm.response.to.have.status(200));
+pm.test("Check Title", () =>
+pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+PUT http://localhost:4000/posts/2
+{
+"title": "Updated Local Post",
+"body": "Updated via PUT",
+"userId": 1
+}
+pm.test("Status 200", () => pm.response.to.have.status(200));
+pm.test("Check Update", () =>
+pm.expect(pm.response.json().title).to.eql("Updated Local Post"));
+DELETE http://localhost:4000/posts/2
+pm.test("Status 200", () => pm.response.to.have.status(200));
+GET http://localhost:4000/posts/2
+pm.test("Status 404", () => pm.response.to.have.status(404));
