@@ -1,0 +1,63 @@
+FROM tomcat:latest
+COPY index.html /usr/local/tomcat/webapps/ROOT/
+
+Service.yml
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: kd
+
+spec:
+  type: NodePort
+
+  selector:
+    app: kd
+
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30089
+
+
+Deployment.yml
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: kd
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: kd
+
+  template:
+    metadata:
+      labels:
+        app: kd
+
+    spec:
+      containers:
+        - name: kd
+          image: kd
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+. docker build -t <imagename> .
+2. docker run -d --name <containername> -p 9092:80 <imagename>
+3. kubectl apply -f deployment.yml
+4. kubectl get deployments
+5. kubectl get pods
+6. kubectl apply -f service.yml
+7. kubectl scale deployment <imagename> --replicas=5
+8. kubectl get pods
+9. kubectl scale deployment <imagename> --replicas=2
+10. kubectl get pods
+11. kubectl delete pod <imagename_OF_newly_created_pods>
+12. kubectl get pods
+13. kubectl get endpoints <imagename>
+14. kubectl describe service <imagename>
+
