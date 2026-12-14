@@ -1,0 +1,70 @@
+Jenkinsfile.txt
+100%
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Compiling Java application'
+                bat 'javac App.java AppTest.java'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Executing automated tests'
+                bat 'java -cp . AppTest'
+            }
+        }
+
+        stage('Run Application') {
+            steps {
+                echo 'Running Java application'
+               bat 'java -cp . App'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'CI Pipeline failed'
+        }
+    }
+}
+Displaying Jenkinsfile.txt.
+AppTest.java
+100%
+public class AppTest {
+
+    public static void main(String[] args) {
+
+        int a = 10;
+        int b = 20;
+
+        int sum = a + b;
+
+        System.out.println("Testing Java Application");
+        System.out.println("Value of a: " + a);
+        System.out.println("Value of b: " + b);
+        System.out.println("Calculated sum: " + sum);
+
+        if (sum == 30) {
+            System.out.println("Test Passed");
+        } else {
+            throw new RuntimeException("Test Failed");
+        }
+    }
+}
+Displaying AppTest.java.
