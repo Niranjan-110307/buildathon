@@ -1,0 +1,46 @@
+main.tf 
+
+
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.2.0"
+    }
+  }
+}
+
+provider "docker" {
+  host = "npipe:////.//pipe//docker_engine"
+}
+
+# Step 1: Download the Nginx image
+resource "docker_image" "nginx" {
+  name         = "nginx:latest"
+  keep_locally = true
+}
+
+# Step 2: Create an Nginx container
+resource "docker_container" "webserver" {
+  name  = "terraform-nginx"
+  image = docker_image.nginx.image_id
+
+  ports {
+    internal = 80
+    external = 8090
+  }
+}
+
+//docker desktop should be running
+//Commands to be run in the terminal
+1. terraform init
+2. terraform fmt
+3. terraform validate
+4. terraform plan
+5. terraform apply
+//run localhost in docker
+6. terraform plan
+7. terraform apply
+8. terraform state list
+9. terraform show
+10. terraform destroy 
